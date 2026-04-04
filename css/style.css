@@ -1,0 +1,318 @@
+/* ================= ROOT VARIABLES ================= */
+:root {
+    --primary: #0ea5e9;
+    --secondary: #22c55e;
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0,0,0,0.1);
+    --border-radius: 12px;
+    --transition: 0.3s ease;
+}
+
+/* ================= GLOBAL ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
+
+h1,h2,h3,h4,h5,h6 { font-weight: 700; }
+p, li { font-weight: 300; }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background-color: var(--card-bg);
+    transition: 0.3s;
+}
+
+.navbar .nav-link,
+.navbar-brand {
+    color: var(--text);
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary);
+}
+
+/* ================= HERO ================= */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    padding: 150px 20px 60px;
+    text-align: center;
+}
+
+/* ================= BUTTONS ================= */
+.btn-custom {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+}
+
+/* ================= CARDS ================= */
+.feature-card,
+.team-card,
+.testimonial-card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--card-shadow);
+    transition: 0.3s;
+}
+
+.feature-card:hover,
+.team-card:hover,
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ================= SECTIONS ================= */
+section {
+    padding: 80px 0;
+}
+
+/* ================= SCROLL ANIMATION ================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= SCROLL TOP ================= */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    display: none;
+}
+
+/* ================= DARK MODE ================= */
+body.dark {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --card-bg: #1f1f1f;
+}
+
+body.dark .hero {
+    background: linear-gradient(135deg, #1e3a8a, #065f46);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .hero {
+        padding: 100px 15px 50px;
+    }
+}
+/* الحالة الأساسية */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s ease;
+}
+
+/* لما يظهر */
+.reveal.active-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* دوران الكرة الأرضية */
+.earth-rotate {
+    display: inline-block;
+    animation: spinEarth 4s linear infinite;
+}
+
+/* الحركة */
+@keyframes spinEarth {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+/* ================= FEATURES SECTION ================= */
+
+.features-section {
+    background: var(--bg);
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Feature Card */
+.feature-card {
+    background: var(--card);
+    padding: 30px 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover Effect */
+.feature-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* Icon Box */
+.icon-box {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 24px;
+
+    transition: 0.3s;
+}
+
+/* Icon Hover */
+.feature-card:hover .icon-box {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Text */
+.feature-card h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: gray;
+}
+
+/* Glow Effect (خفيف) */
+.feature-card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    top: 0;
+    left: -100%;
+    transition: 0.5s;
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+/* ================= ICON STYLING ================= */
+
+/* الشكل الأساسي */
+.icon-box {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    margin-bottom: 20px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+    transition: all 0.4s ease;
+}
+
+/* Hover Effect */
+.feature-card:hover .icon-box {
+    transform: scale(1.15) rotate(8deg);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Glow خفيف */
+.icon-box::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.3);
+    filter: blur(15px);
+    z-index: -1;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.feature-card:hover .icon-box::after {
+    opacity: 1;
+}
+/* ================= GLOBAL ICON STYLE ================= */
+
+/* كل الأيقونات */
+i {
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+i:hover {
+    color: var(--secondary);
+    transform: translateY(-3px) scale(1.1);
+}
+
+/* أيقونات جوه الكروت */
+.feature-card i,
+.point-card i,
+.contact-box i,
+.testimonial-card i {
+    font-size: 28px;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* Hover مربوط بالكارت كله */
+.feature-card:hover i,
+.point-card:hover i,
+.contact-box:hover i,
+.testimonial-card:hover i {
+    color: var(--secondary);
+    transform: scale(1.2) rotate(5deg);
+}
+/* Glow خفيف */
+i:hover {
+    text-shadow: 0 0 10px var(--secondary);
+}

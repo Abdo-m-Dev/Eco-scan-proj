@@ -1,0 +1,51 @@
+/* Dark Mode Colors */
+body.dark {
+    --bg: #0f172a;
+    --text: #f8fafc;
+    --card-bg: #1f2937;
+    --card-shadow: rgba(0,0,0,0.5);
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+/* Navbar Dark */
+.navbar.dark {
+    background-color: #1f2937 !important;
+}
+.navbar.dark .nav-link {
+    color: #f8fafc !important;
+}
+.navbar.dark .nav-link:hover {
+    color: #22c55e !important;
+}
+
+/* Hero Dark */
+.hero.dark {
+    background-color: #111827;
+    color: var(--text);
+}
+
+/* Cards Dark */
+.point-card.dark {
+    background-color: var(--card-bg);
+    color: var(--text);
+    box-shadow: 0 10px 25px var(--card-shadow);
+}
+
+/* How It Works + CTA Dark */
+.howworks-section.dark, .cta-dark.dark {
+    background-color: #111827;
+    color: var(--text);
+}
+
+/* Footer Dark */
+footer.dark {
+    background-color: #111827;
+    color: var(--text);
+}
+
+/* Navbar Toggler */
+.navbar-toggler.dark {
+    background-color: #1f2937 !important;
+    color: var(--text) !important;
+}
